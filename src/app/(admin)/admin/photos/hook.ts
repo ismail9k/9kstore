@@ -2,7 +2,7 @@
  * Where a hanger cutout's hook starts: the first row from the top with a
  * visible pixel, as a fraction of the image height (`Photo.hookTop`). The
  * home page rail pulls each tee up by it so every hook meets the bar
- * (guidelines, "The hanging rail"). Measured in the admin's browser at
+ * (DESIGN.md, "The hanging rail"). Measured in the admin's browser at
  * upload; the server stores whatever the schema accepts (0..1).
  */
 

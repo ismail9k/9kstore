@@ -97,3 +97,45 @@ body {
     @apply bg-background text-foreground;
   }
 }
+/*
+ * The home page's wall (`[data-hero]`, sticky in `hero.tsx`): the header
+ * floats over it see-through and turns solid as the page scrolls, and the
+ * wall dims as the page slides over it. Scroll-driven, no JS. Without
+ * support the header stays solid above the wall and nothing dims.
+ */
+@supports (animation-timeline: scroll()) {
+  body:has([data-hero]) > header {
+    position: fixed;
+    inset-inline: 0;
+    animation: header-solid linear both;
+    animation-timeline: scroll();
+    animation-range: 0 40svh;
+  }
+  [data-hero]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    background-color: var(--foreground);
+    animation: hero-dim linear both;
+    animation-timeline: scroll();
+    animation-range: 0 60svh;
+  }
+}
+
+@keyframes header-solid {
+  from {
+    background-color: transparent;
+    border-color: transparent;
+  }
+}
+
+@keyframes hero-dim {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.5;
+  }
+}

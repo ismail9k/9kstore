@@ -1,6 +1,6 @@
--- Development seed: one published product for building the customer pages.
+-- Development seed: four published products for building the customer pages.
 -- Local only (`pnpm db:seed:local`); never run it against staging or
--- production. Safe to re-run: the row is replaced, keeping its id.
+-- production. Safe to re-run: the rows are replaced, keeping their ids.
 INSERT OR REPLACE INTO products (
   id, slug, name_ar, name_en, description_ar, description_en, price_egp, code,
   sizes, colors, sold_out, size_chart, published, was_published, sort_order, created_at, updated_at
@@ -20,6 +20,75 @@ INSERT OR REPLACE INTO products (
   1,
   1,
   0,
+  '2026-10-19T00:00:00.000Z',
+  '2026-10-19T00:00:00.000Z'
+);
+
+INSERT OR REPLACE INTO products (
+  id, slug, name_ar, name_en, description_ar, description_en, price_egp, code,
+  sizes, colors, sold_out, size_chart, published, was_published, sort_order, created_at, updated_at
+) VALUES (
+  'seed-cap',
+  'embroidered-cap',
+  'كاب مطرز',
+  'Embroidered Cap',
+  '',
+  '',
+  499,
+  'CAP-01',
+  '["One size"]',
+  '[{"key":"green","nameAr":"أخضر","nameEn":"Green","swatch":"#1f4f34","photos":[{"key":"seed-cap-green-flat","width":1200,"height":1200}]}]',
+  '[]',
+  NULL,
+  1,
+  1,
+  1,
+  '2026-10-19T00:00:00.000Z',
+  '2026-10-19T00:00:00.000Z'
+);
+
+INSERT OR REPLACE INTO products (
+  id, slug, name_ar, name_en, description_ar, description_en, price_egp, code,
+  sizes, colors, sold_out, size_chart, published, was_published, sort_order, created_at, updated_at
+) VALUES (
+  'seed-oversized-hoodie',
+  'oversized-hoodie',
+  'هودي أوفر سايز',
+  'Oversized Hoodie',
+  '',
+  '',
+  1299,
+  'HOD-01',
+  '["S","M","L","XL"]',
+  '[{"key":"green","nameAr":"أخضر","nameEn":"Green","swatch":"#1f4f34","photos":[{"key":"seed-hoodie-green-flat","width":1200,"height":1200}]},{"key":"black","nameAr":"أسود","nameEn":"Black","swatch":"#0a0a0a","photos":[{"key":"seed-hoodie-black-flat","width":1200,"height":1200}]}]',
+  '[]',
+  NULL,
+  1,
+  1,
+  2,
+  '2026-10-19T00:00:00.000Z',
+  '2026-10-19T00:00:00.000Z'
+);
+
+INSERT OR REPLACE INTO products (
+  id, slug, name_ar, name_en, description_ar, description_en, price_egp, code,
+  sizes, colors, sold_out, size_chart, published, was_published, sort_order, created_at, updated_at
+) VALUES (
+  'seed-sticker-pack',
+  'sticker-pack',
+  'باك ستيكرز',
+  'Sticker Pack',
+  '',
+  '',
+  99,
+  'STK-01',
+  '["One size"]',
+  '[{"key":"multicolor","nameAr":"ألوان متعددة","nameEn":"Multicolor","swatch":"#1f4f34","photos":[{"key":"seed-stickers-pack-multicolor-flat","width":1200,"height":1200}]}]',
+  '[]',
+  NULL,
+  1,
+  1,
+  3,
   '2026-10-19T00:00:00.000Z',
   '2026-10-19T00:00:00.000Z'
 );
