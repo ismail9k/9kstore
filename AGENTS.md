@@ -22,10 +22,10 @@ hard limits: no customer accounts, no cart, no online payment, no order
 database (the WhatsApp chat is the record). Ideas outside v1 go to the brief's
 backlog, not into code.
 
-[`docs/brand/guidelines.md`](docs/brand/guidelines.md) defines how the site
-looks: the three colors and where green goes, the font, the hanging-rail
-motif, how product photos are shot, and the shadcn/ui theme tokens. Read it
-before any visual work.
+[`DESIGN.md`](DESIGN.md) defines how the site looks: the colors and where
+green goes, the font, the hanging-rail motif and the shadcn/ui theme tokens.
+[`docs/brand/guidelines.md`](docs/brand/guidelines.md) holds the style
+reference and how product photos are shot. Read both before any visual work.
 
 ## Commands
 
@@ -243,3 +243,7 @@ accumulating their configuration inline.
    `verification-before-completion` before every push. Never force-push,
    resolve a thread, approve, merge, enable auto-merge, or mark a draft ready
    — accepting the work stays with the user.
+
+## Design
+
+**Design — binding.** Read `DESIGN.md` before any UI work. Use only its tokens; never hard-code a color, font, size, radius or spacing it doesn't define. Build with shadcn/ui components; don't hand-roll one it provides. If something you need isn't in `DESIGN.md`, stop and ask; don't invent it.
