@@ -6,6 +6,27 @@ All notable changes to 9k Store are recorded here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-09
+
+A redesigned home page, after the storefront mockup.
+
+### Changed
+
+- **Hero**: the rail hangs on a full-width wall photo under a see-through
+  header. The wall stays put and dims as the page slides over it, and the
+  header turns solid as you scroll. Browsers without scroll-driven
+  animations get a solid header and no dimming. (#21)
+- **Header** sticks to the top on every store page. (#21)
+- **Rail**: the bar is only as long as the row of tees, with a wall mount at
+  each end, and the tees are bigger and hang side by side. (#21)
+- **Promotion banner** with the featured product's name, price and a "Shop
+  now" button, and a "Shop products" heading above the grid. (#21)
+- **Footer** is a green block with the wordmark, Instagram and WhatsApp. (#21)
+
+### Deployment
+
+- No new migrations, bindings or secrets.
+
 ## [1.0.0] - 2026-11-25
 
 The first production release: a bilingual catalog where customers browse
@@ -64,5 +85,6 @@ manages the catalog.
   `ADMIN_PASSWORD` and `SESSION_SECRET` secrets. See the README's
   "First-time setup".
 
-[Unreleased]: https://github.com/ismail9k/9kstore/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/ismail9k/9kstore/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/ismail9k/9kstore/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/ismail9k/9kstore/releases/tag/v1.0.0
