@@ -75,7 +75,7 @@ components:
     typography: "{typography.label}"
   rail-bar:
     backgroundColor: "{colors.mid-grey}"
-    height: 3px
+    height: 6px
     rounded: "{rounded.full}"
 ---
 
@@ -96,7 +96,7 @@ phone is set to dark.
 Three colors, and shades mixed from them. Nothing else is added.
 
 - **Green (`primary`, #1F4F34):** the only accent. It marks the brand and what
-  the customer has chosen: the logo, the accent line of a headline, prices,
+  the customer has chosen: the logo, headlines, prices,
   the selected color's ring and the selected size, the primary button
   (including the WhatsApp order button), and focus rings (`ring`).
 - **Off-white (`background`, #F1EDE7):** the page, and the text on green
@@ -130,8 +130,7 @@ garment, which the owner sets in the admin.
 so the two languages share one voice. Load weights 400, 500, 600 and 700 with
 the Arabic and Latin subsets.
 
-- **Headline (700):** large, with tight line height (1.05). Two lines, the
-  second in green. 700 is the heaviest weight Plex Sans Arabic comes in; get
+- **Headline (700):** large, with tight line height (1.05), in green. 700 is the heaviest weight Plex Sans Arabic comes in; get
   the impact from size and tight leading, not from a second, heavier font.
 - **Product name (700).**
 - **Label (600):** labels, buttons, prices, chips.
@@ -147,18 +146,28 @@ run so "850" and "XL" never flip or jump around the Arabic words.
 
 Mobile first, with 16px side margins (`page-margin`).
 
-The home page opens with the hanging rail. Order: header, an eyebrow line, a
-two-line headline, the rail, the product's name and price, a green pill
-button, then the product grid below.
+The home page opens with the hanging rail on a full-width photo of a warm
+wall (`public/brand/wall-*.webp`), under a see-through header. The wall stays
+put while the page slides up over it, dimming toward near-black as it is
+covered. Below it: the promotion banner, a green "Shop products" heading,
+then the product grid.
 
-- **The header is slim:** the logo, a language pill, and a hairline divider
-  below. No cart, no search, no menu.
-- **The footer is simple:** Instagram and WhatsApp links in muted text, above
-  a hairline divider.
+- **The promotion banner:** a card with 14px corners, tinted with green at
+  15% on off-white. The featured product's name (the page's headline, in
+  green), its price and a wide green button with 10px corners sit at the
+  start. At the end, a crop of the green tee's cutout
+  (`public/brand/promo-tee.webp`, collar and one shoulder) runs off the card's
+  edges, the shoulder facing the text.
+
+- **The header is slim and stays at the top:** the logo, a language pill, and
+  a hairline divider below. Over the wall it starts see-through and turns
+  off-white as the page scrolls. No cart, no search, no menu.
+- **The footer is a green block:** the wordmark in off-white at the start,
+  Instagram and WhatsApp links at the end, split by a thin off-white line.
 
 ## Shapes
 
-- **Buttons are pills** (`rounded.full`).
+- **Buttons are pills** (`rounded.full`), except the promotion banner's.
 - **Tiles and chips have soft corners:** photo tiles 10px (`rounded.tile`),
   size chips 8px (`rounded.chip`).
 - **Unselected chips** have a hairline border in the line shade.
@@ -191,12 +200,13 @@ product grid uses flat photos on photo tiles, and the product page's color
 picker uses swatch dots, not a mini rail.
 
 - It carries every color of one featured product, the newest by default.
-- The bar is drawn in code: about 3px high, a soft vertical gradient from
-  mid-grey to near-black, rounded ends, running the full width of the screen.
+- The bar is drawn in code: about 6px high, a soft vertical gradient from
+  mid-grey to near-black, as long as the row of tees, with a round wall mount
+  (24px, the same gradient, a near-black center) at each end.
   Only the tees and hangers are photos.
 - Each tee is aligned by its own hook (the first visible pixel from the top of
   the cutout) so the top of the hook sits on the bar, not by the image box.
-- The tees always overlap slightly so their sleeves stack. On a phone they run
+- The tees hang side by side, sleeves almost touching. On a phone they run
   off both edges of the screen; the rail opens with the middle tee centered,
   and a sideways swipe (or a mouse drag that settles on the nearest tee)
   slides the tees and the bar along.
@@ -208,8 +218,9 @@ are in [`docs/brand/guidelines.md`](docs/brand/guidelines.md#photography).
 ## Do's and Don'ts
 
 - Don't hand-roll a component shadcn/ui provides; use it.
-- Don't add colors, or gradients other than on the rail's bar.
-- Don't use green as a background band, header bar or footer block.
+- Don't add colors, or gradients other than on the rail's bar and mounts.
+- Don't use green as a background band or header bar. The footer block and
+  the promotion banner's 15% tint are the two green surfaces.
 - Don't use red for sale or errors, blue for links, or WhatsApp's own green on
   the order button. The order button is brand green.
 - Do mark sold out in near-black, never red, and never hide sold-out
@@ -218,6 +229,7 @@ are in [`docs/brand/guidelines.md`](docs/brand/guidelines.md#photography).
   strike-through and a "sold out" label.
 - Don't letter-space Arabic, or use Arabic-Indic digits.
 - Don't use a white or grey photo backdrop, or mix photos shot in different
-  styles.
+  styles. The home page's wall photo is the one backdrop; product photos
+  stay cutouts.
 - Don't show a cart, search, a cart count or stock counts ("Only 3 left").
 - Don't make it look like a generic store template.

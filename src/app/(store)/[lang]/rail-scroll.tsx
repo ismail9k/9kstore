@@ -9,10 +9,10 @@ const subscribe = () => () => {};
 // The hydrated scroller's opening position as a shift, for the server's HTML:
 // the content (W wide) moved so the middle tee's center (C) sits at the
 // screen's center, clamped to the reachable range like a scroll is. A tee is
-// --tee wide and overlaps each neighbour by a ninth of it, so tees are
-// 7/9 --tee apart and the row is padded by 1/9 --tee each side (`rail.tsx`).
-const W = "var(--tee) * (7 * var(--n) + 2) / 9";
-const C = "var(--tee) * (14 * var(--mid) + 9) / 18";
+// --tee wide and overlaps each neighbour by an eighteenth of it, so tees are
+// 8/9 --tee apart and the row is padded by 1/18 --tee each side (`rail.tsx`).
+const W = "var(--tee) * (8 * var(--n) + 1) / 9";
+const C = "var(--tee) * (16 * var(--mid) + 9) / 18";
 const OPENING_SHIFT = `translateX(clamp(min(0px, 100vw - ${W}), 50vw - ${C}, 0px))`;
 
 type Drag = { pointerId: number; startX: number; startScroll: number; moved: boolean };
