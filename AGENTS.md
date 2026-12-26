@@ -27,6 +27,10 @@ green goes, the font, the hanging-rail motif and the shadcn/ui theme tokens.
 [`docs/brand/guidelines.md`](docs/brand/guidelines.md) holds the style
 reference and how product photos are shot. Read both before any visual work.
 
+[`docs/architecture.md`](docs/architecture.md) says how the site is built,
+[`docs/glossary.md`](docs/glossary.md) what its words mean, and
+[`docs/decisions.md`](docs/decisions.md) what the owner decided and why.
+
 ## Commands
 
 Node 24+ and pnpm 11 (`packageManager` pins the version).
@@ -38,8 +42,8 @@ Node 24+ and pnpm 11 (`packageManager` pins the version).
 - Run the Worker locally in workerd: `pnpm preview` (http://localhost:8787)
 - After editing `wrangler.jsonc`: `pnpm cf-typegen` to regenerate
   `cloudflare-env.d.ts`
-- D1: `pnpm db:migrate:local`, `pnpm db:seed:local` (sample product, local
-  only), `pnpm photos:seed:local` (its photos, into the local photos bucket);
+- D1: `pnpm db:migrate:local`, `pnpm db:seed:local` (four sample products,
+  local only), `pnpm photos:seed:local` (their photos, into the local photos bucket);
   remote: `pnpm db:migrate:staging`, `pnpm db:migrate:prod`, run by
   hand on each schema change. Setup steps: README "First-time setup".
 
@@ -101,7 +105,7 @@ live at `src/app/(store)/[lang]/p/[slug]/`, and the order button is a
 redirecting `GET …/order` route built on `src/lib/order`. Absolute URLs —
 Open Graph and canonical tags, the message's link — come from
 `getSiteOrigin()` in `src/lib/site/origin.ts`, which prefers the
-`PUBLIC_ORIGIN` Worker variable (unset until the domain exists) over the
+`PUBLIC_ORIGIN` Worker variable (set for production only) over the
 request origin; `storeMetadata()` beside it builds every customer page's
 tags.
 
@@ -211,6 +215,8 @@ than inline here, so each can be read by only the skill that needs it:
 - `docs/agents/issue-tracker.md` — where issues and intents live for this repo,
   how to read them, and how finished work links back to them (written by the
   `setup-issue-tracker` skill)
+- `docs/agents/delivery.md` — effort, plan approval and models for
+  `implement-issues` and `review-prs` (written by the `setup-delivery` skill)
 
 As more skills are adopted, each may add its own file under `docs/agents/`.
 List those files here so this section remains a table of contents rather than
