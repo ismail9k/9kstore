@@ -262,7 +262,7 @@ The owner can edit the wording of the greeting line in the admin settings.
 ## Open items for the owner
 
 - The WhatsApp number that orders go to.
-- The domain name.
+- ~~The domain name.~~ `store.9k.school`
 - The logo files, brand colors and any fonts.
 - The first batch of products and photos (to test with and to launch with).
 
@@ -279,7 +279,8 @@ The owner can edit the wording of the greeting line in the admin settings.
 - **Back-in-stock requests:** the customer taps "notify me" and it opens
   WhatsApp with a restock request for that size.
 - **Order-tap analytics:** count WhatsApp button taps per product, color and
-  size, in a privacy-friendly way, to see what sells.
+  size, in a privacy-friendly way, to see what sells. Partly built: the
+  `order_tapped` event records the product and size, not the color.
 - **Meta pixel / Instagram Shopping:** export the catalog as a product feed for
   Instagram Shopping tags and dynamic ads.
 - **Delivery info:** cities, delivery fees and times, shown on the product page

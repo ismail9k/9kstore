@@ -4,6 +4,24 @@ Catalog site for 9k Store. Customers browse products and send an order through
 WhatsApp. See [`docs/brief.md`](docs/brief.md) for what it does and why; it is
 the project's source of truth.
 
+## What it is
+
+A mobile-first catalog for one clothing brand, in Arabic and English. A
+customer picks a product, a color and a size, and the order button opens
+WhatsApp with the message already written. There is no cart, account or
+online payment. It is live at https://store.9k.school.
+
+## Who it's for
+
+Customers in Egypt, mostly on phones and mostly coming from Instagram, and
+the one owner who manages the catalog from a laptop at `/admin`.
+
+## How to run it
+
+Run `pnpm install`, then follow "Run it locally" (step 7) in
+[First-time setup](#first-time-setup). The store opens at
+http://localhost:3000 and the admin at http://localhost:3000/admin.
+
 ## Stack
 
 - Next.js (App Router), strict TypeScript, Tailwind CSS
@@ -34,8 +52,8 @@ Arabic. Other unprefixed paths always redirect to Arabic. The font (IBM Plex San
 | `pnpm db:migrate:local` | Apply the D1 migrations to the local database (under `.wrangler/`) |
 | `pnpm db:migrate:staging` | Apply the D1 migrations to the staging database (`9k-store-staging`) |
 | `pnpm db:migrate:prod` | Apply the D1 migrations to the production database (`9k-store`) |
-| `pnpm db:seed:local` | Load a sample product (`migrations/seed/dev.sql`) into the local database; local only |
-| `pnpm photos:seed:local` | Load the sample product's photos into the local photos bucket; local only |
+| `pnpm db:seed:local` | Load four sample products (`migrations/seed/dev.sql`) into the local database; local only |
+| `pnpm photos:seed:local` | Load the sample products' photos into the local photos bucket; local only |
 
 Local Worker variables live in `.dev.vars` (git-ignored); copy
 `.dev.vars.example` to create it.
@@ -62,8 +80,7 @@ D1. Do these steps in order:
 3. **Apply the migrations.** `pnpm db:migrate:staging` (done for this
    repo's staging database up to `0002`; `0003` needs applying, see the
    note after these steps). Before the first production release, run
-   `pnpm db:migrate:prod`; the production database exists but has no tables
-   yet.
+   `pnpm db:migrate:prod`.
 4. **Set the secrets** on the staging Worker:
    ```sh
    pnpm exec wrangler secret put ADMIN_PASSWORD --env staging
@@ -114,8 +131,8 @@ D1. Do these steps in order:
    admin shows "not set up". Then:
    ```sh
    pnpm db:migrate:local
-   pnpm db:seed:local   # optional: one sample product
-   pnpm photos:seed:local   # optional: its photos
+   pnpm db:seed:local   # optional: four sample products
+   pnpm photos:seed:local   # optional: their photos
    pnpm dev
    ```
    and open http://localhost:3000/admin.
@@ -236,3 +253,13 @@ Nothing under `/admin` is tracked or recorded. Visitors stay anonymous: the
 store never identifies anyone, and ad click IDs (`fbclid`, `igshid`, `igsh`
 and others) are masked in recorded URLs. The settings are in
 `src/lib/analytics/config.ts`.
+
+## Docs
+
+- [Brief](docs/brief.md): what the site does and why; the source of truth
+- [Architecture](docs/architecture.md): how it is built
+- [Glossary](docs/glossary.md): the words this project uses
+- [Decisions](docs/decisions.md): what was decided, and why
+- [Design](DESIGN.md): colors, type, layout and components
+- [Brand guidelines](docs/brand/guidelines.md): style reference and product photography
+- [Changelog](CHANGELOG.md): what changed in each release
